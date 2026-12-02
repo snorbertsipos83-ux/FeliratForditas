@@ -31,7 +31,7 @@ jobs:
         run: |
           cmake -S native -B build-ios -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE=$PWD/ios.toolchain.cmake -DPLATFORM=OS64 \
-            -DCMAKE_BUILD_TYPE=Release -DUSE_LIBIDN2=OFF -DCURL_USE_LIBPSL=OFF \
+            -DCMAKE_BUILD_TYPE=Release -DUSE_LIBIDN2=OFF -DCURL_USE_LIBPSL=OFF -DUSE_NGHTTP2=OFF -DCURL_BROTLI=OFF -DCURL_ZSTD=OFF -DCURL_USE_LIBSSH2=OFF \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5
           cmake --build build-ios --target rpbridge chiaki-lib
           mkdir -p lib
