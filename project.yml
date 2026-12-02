@@ -1,0 +1,35 @@
+name: FeliratForditas
+options:
+  bundleIdPrefix: com.norbert
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  FeliratForditas:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Feliratfordító
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSLocalNetworkUsageDescription: A PS5 képének fogadásához kell (Remote Play).
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.norbert.feliratforditas
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: App/BridgingHeader.h
+        HEADER_SEARCH_PATHS: $(PROJECT_DIR)/native
+        LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/lib
+        OTHER_LDFLAGS: [-lnative, -lz, -lresolv, -lc++]
+    dependencies:
+      - sdk: VideoToolbox.framework
+      - sdk: AVFoundation.framework
+      - sdk: CoreMedia.framework
+      - sdk: WebKit.framework
+      - sdk: Security.framework
+      - sdk: SystemConfiguration.framework

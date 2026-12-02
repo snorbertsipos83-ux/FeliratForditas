@@ -1,0 +1,9 @@
+build/
+build-ios/
+lib/
+third-party/
+*.xcodeproj/
+Payload/
+*.ipa
+ios.toolchain.cmake
+xcodebuild.log
