@@ -30,7 +30,7 @@ jobs:
       - name: Remote Play könyvtár fordítása iPhone-ra
         run: |
           cmake -S native -B build-ios -G Ninja \
-            -DCMAKE_TOOLCHAIN_FILE=$PWD/ios.toolchain.cmake -DPLATFORM=OS64 -DDEPLOYMENT_TARGET=16.0 \
+            -DCMAKE_TOOLCHAIN_FILE=$PWD/ios.toolchain.cmake -DPLATFORM=OS64 \
             -DCMAKE_BUILD_TYPE=Release -DUSE_LIBIDN2=OFF -DCURL_USE_LIBPSL=OFF \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5
           cmake --build build-ios --target rpbridge chiaki-lib
