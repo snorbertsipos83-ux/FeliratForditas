@@ -44,12 +44,13 @@ jobs:
           xcodebuild -project FeliratForditas.xcodeproj -scheme FeliratForditas \
             -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee xcodebuild.log | grep -E "error:|warning: unre|BUILD" || true
-          test -d build/Build/Products/Release-iphoneos/FeliratForditas.app
+            build 2>&1 | tee xcodebuild.log | grep -E "error:|BUILD" || true
+          test -f build/Build/Products/Release-iphoneos/FeliratForditas.app/FeliratForditas
 
       - name: Hibák (ha volt)
         if: failure()
-        run: grep -E "error:" -A3 xcodebuild.log | head -80 || true
+        run: |
+          grep -E "error:|Undefined symbols|duplicate symbol|ld: " -A12 xcodebuild.log | head -150 || true
 
       - name: IPA
         run: |
